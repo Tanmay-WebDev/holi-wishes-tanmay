@@ -1,0 +1,81 @@
+* {
+  font-family: "Fredoka", sans-serif;
+}
+body {
+  overflow-x: hidden;
+  background-color: #fef9e4;
+}
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.float-icon {
+  animation: float 4s ease-in-out infinite;
+}
+.rain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.raindrop {
+  position: absolute;
+  width: 8px;
+  height: 25px;
+  background: linear-gradient(45deg, #ff99cc, #ffcc66);
+  border-radius: 40% 40% 50% 50%;
+  opacity: 0.5;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.3;
+  animation: moveBlob 15s infinite alternate ease-in-out;
+  z-index: -1;
+}
+@keyframes moveBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, 5vh) scale(1.3); }
+}
+.glass-popup {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(255, 215, 0, 0.3);
+}
+.log-item {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+  padding: 0.2rem 0.8rem;
+  border-radius: 30px;
+  font-weight: 500;
+  display: inline-block;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+#playlistContainer {
+  scrollbar-width: thin;
+  scrollbar-color: #f9a8d4 #fce7f3;
+}
+#playlistContainer::-webkit-scrollbar {
+  width: 6px;
+}
+#playlistContainer::-webkit-scrollbar-track {
+  background: #fce7f3;
+  border-radius: 10px;
+}
+#playlistContainer::-webkit-scrollbar-thumb {
+  background: #f9a8d4;
+  border-radius: 10px;
+}
